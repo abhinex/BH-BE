@@ -45,7 +45,7 @@ export function createApp() {
         .split(",")
         .map((o) => o.trim().replace(/\/$/, ""))
         .filter(Boolean));
-    app.use(cors({
+    const corsOptions = {
         origin(origin, callback) {
             if (!config.isProd && (!origin || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin))) {
                 callback(null, true);
@@ -61,11 +61,16 @@ export function createApp() {
                 callback(null, true);
             }
             else {
-                callback(null, false);
+                callback(new Error("Origin not allowed by CORS"));
             }
         },
         credentials: true,
-    }));
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allowedHeaders: ["Content-Type", "Authorization"],
+        optionsSuccessStatus: 204,
+    };
+    app.use(cors(corsOptions));
+    app.options("*", cors(corsOptions));
     app.use(express.json({ limit: "1mb" }));
     app.get("/", (_req, res) => {
         res.json({

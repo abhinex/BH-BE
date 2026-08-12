@@ -36,7 +36,8 @@ const skipPayment =
         : true;
 
 const corsOriginOverride = process.env.CORS_ORIGIN?.trim();
-const corsOrigin = corsOriginOverride || (process.env.NODE_ENV === "production" ? "" : "http://localhost:8080,http://localhost:8081");
+const defaultDevOrigins = "http://localhost:5173,http://localhost:3000,http://localhost:8080,http://localhost:8081";
+const corsOrigin = corsOriginOverride || (process.env.NODE_ENV === "production" ? "" : defaultDevOrigins);
 if (process.env.NODE_ENV === "production" && !corsOrigin) {
   throw new Error(
     "\n❌ CORS_ORIGIN is required in production. Set it to your deployed frontend URL, e.g. https://bh-fe.onrender.com\n",

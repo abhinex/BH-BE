@@ -35,6 +35,14 @@ const skipPayment =
         ? !razorpayConfigured
         : true;
 
+const corsOriginOverride = process.env.CORS_ORIGIN?.trim();
+const corsOrigin = corsOriginOverride || (process.env.NODE_ENV === "production" ? "" : "http://localhost:8080,http://localhost:8081");
+if (process.env.NODE_ENV === "production" && !corsOrigin) {
+  throw new Error(
+    "\n❌ CORS_ORIGIN is required in production. Set it to your deployed frontend URL, e.g. https://bh-fe.onrender.com\n",
+  );
+}
+
 export const config = {
   isProd: process.env.NODE_ENV === "production",
   port: Number(process.env.PORT || 3001),

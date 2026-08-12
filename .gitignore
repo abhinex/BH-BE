@@ -1,0 +1,19 @@
+# Env
+.env
+.env.local
+.env.*.local
+
+# Supabase local
+.branches/
+.temp/
+supabase/.branches/
+supabase/.temp/
+
+# Dependencies / build (if any at BE root)
+node_modules/
+dist/
+
+# Logs / OS
+*.log
+.DS_Store
+.idea/

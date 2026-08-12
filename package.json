@@ -1,0 +1,11 @@
+{
+  "name": "backheadclub-be",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix api",
+    "db": "npm run db:push --prefix api",
+    "db:push": "npm run db:push --prefix api",
+    "seed": "npm run seed --prefix api",
+    "admin:grant": "npm run admin:grant --prefix api"
+  }
+}
